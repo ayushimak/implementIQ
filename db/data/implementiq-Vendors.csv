@@ -1,0 +1,9 @@
+ID,name,gstin,ifsc,city,email
+V-10331,Shree Traders,24AAACS1234F1Z5,HDFC0001234,Vadodara,shree@example.com
+V-10517,Shree Traders,24AAACS1234F1Z5,HDFC0001234,Vadodara,shree@example.com
+V-10482,Patel Foods,24AAAC12,SBIN0004521,Surat,patel@example.com
+V-10690,Mehta Steel,24AABCM5678K1Z2,,Ahmedabad,mehta@example.com
+V-10744,Desai Pack,24AABCD9012L1Z8,ICIC0002211,Baroda,desai@example.com
+V-10801,Joshi Textiles,24AABCJ3456M1Z9,AXIS0003344,Vadodara,joshi.example
+V-10802,Shah Chemicals,24AABCS7788P1Z3,HDFC0004455,Rajkot,shah@example.com
+V-10803,Trivedi Logistics,24AABCT1122Q1Z6,SBIN0001122,Vadodara,trivedi@example.com

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ImplementIQ</title>
+  <style>
+    html, body, #content { height: 100%; }
+    .cellBad {
+      background: rgba(255, 107, 107, 0.25);
+      color: #ff9a9a;
+      padding: 0.125rem 0.5rem;
+      border-radius: 0.25rem;
+    }
+  </style>
+  <script id="sap-ui-bootstrap"
+          src="https://ui5.sap.com/resources/sap-ui-core.js"
+          data-sap-ui-theme="sap_horizon_dark"
+          data-sap-ui-async="true"
+          data-sap-ui-compatVersion="edge"></script>
+</head>
+<body class="sapUiBody">
+  <div id="content"></div>
+  <script>
+    sap.ui.require([
+      "sap/ui/core/Core", "sap/m/App", "sap/m/Page", "sap/m/Toolbar", "sap/m/ToolbarSpacer",
+      "sap/m/Button", "sap/m/Switch", "sap/m/Label", "sap/m/ObjectStatus", "sap/m/Table",
+      "sap/m/Column", "sap/m/ColumnListItem", "sap/m/Text", "sap/m/GenericTile",
+      "sap/m/TileContent", "sap/m/NumericContent", "sap/m/HBox"
+    ], function (Core, App, Page, Toolbar, ToolbarSpacer, Button, Switch, Label, ObjectStatus,
+                 Table, Column, ColumnListItem, Text, GenericTile, TileContent, NumericContent, HBox) {
+      Core.ready(function () {
+        const API = "/odata/v4/vendor";
+        const FIELDS = ["ID", "name", "gstin", "ifsc", "city", "email"];
+        const HEADERS = ["Vendor ID", "Name", "GSTIN", "IFSC", "City", "Email", "Suggested fix"];
+        let vendors = [];
+        let result = null;
+
+        // ---------- Summary tiles ----------
+        const totalNum = new NumericContent({ value: "-", withMargin: false });
+        const issueNum = new NumericContent({ value: "-", withMargin: false });
+        const readyNum = new NumericContent({ value: "-", withMargin: false });
+        function makeTile(header, content) {
+          return new GenericTile({
+            header: header,
+            tileContent: [new TileContent({ content: content })]
+          }).addStyleClass("sapUiSmallMarginEnd");
+        }
+        const tiles = new HBox({
+          wrap: "Wrap",
+          items: [
+            makeTile("Vendors scanned", totalNum),
+            makeTile("Issues found", issueNum),
+            makeTile("Migration ready", readyNum)
+          ]
+        }).addStyleClass("sapUiSmallMarginBottom");
+
+        // ---------- Table ----------
+        const table = new Table({
+          columns: HEADERS.map(function (h) { return new Column({ header: new Text({ text: h }) }); })
+        });
+
+        function render() {
+          table.destroyItems();
+          const byVendor = {};
+          if (result) {
+            result.issues.forEach(function (i) {
+              (byVendor[i.vendorID] = byVendor[i.vendorID] || []).push(i);
+            });
+          }
+          vendors.forEach(function (v) {
+            const rowIssues = byVendor[v.ID] || [];
+            if (onlyErrors.getState() && !rowIssues.length) { return; }
+            const cells = FIELDS.map(function (f) {
+              const bad = rowIssues.filter(function (i) { return i.field === f; });
+              const text = new Text({ text: v[f] || (bad.length ? "(missing)" : "") });
+              if (bad.length) {
+                text.addStyleClass("cellBad");
+                text.setTooltip(bad.map(function (i) { return i.message; }).join("; "));
+              }
+              return text;
+            });
+            cells.push(new Text({ text: rowIssues.map(function (i) { return i.suggestion; }).join(" | ") }));
+            table.addItem(new ColumnListItem({ cells: cells }));
+          });
+        }
+
+        // ---------- Toolbar ----------
+        const status = new ObjectStatus({ text: "Not checked yet", state: "None" });
+        const onlyErrors = new Switch({ state: false, enabled: false, change: render });
+
+        const findBtn = new Button({
+          text: "Find errors",
+          type: "Emphasized",
+          press: function () {
+            findBtn.setEnabled(false);
+            fetch(API + "/validate()")
+              .then(function (r) { return r.json(); })
+              .then(function (data) {
+                result = data;
+                issueNum.setValue(String(result.issueCount));
+                issueNum.setValueColor(result.issueCount ? "Error" : "Good");
+                readyNum.setValue(String(result.readiness));
+                readyNum.setScale("%");
+                readyNum.setValueColor(result.readiness >= 90 ? "Good" : result.readiness >= 60 ? "Critical" : "Error");
+                status.setText(result.issueCount + " issues in " + (result.total - result.cleanCount) + " vendors");
+                status.setState(result.issueCount ? "Error" : "Success");
+                onlyErrors.setEnabled(true);
+                exportBtn.setEnabled(true);
+                render();
+              })
+              .catch(function () {
+                status.setText("Could not reach the API");
+                status.setState("Error");
+              })
+              .finally(function () { findBtn.setEnabled(true); });
+          }
+        });
+
+        const exportBtn = new Button({
+          text: "Export issues (CSV)",
+          icon: "sap-icon://download",
+          enabled: false,
+          press: function () {
+            const esc = function (s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; };
+            const head = ["vendorID", "field", "rule", "severity", "message", "suggestion"];
+            const rows = [head.join(",")].concat(result.issues.map(function (i) {
+              return head.map(function (k) { return esc(i[k]); }).join(",");
+            }));
+            const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "implementiq-issues.csv";
+            a.click();
+            URL.revokeObjectURL(a.href);
+          }
+        });
+
+        const toolbar = new Toolbar({
+          content: [
+            findBtn,
+            new Label({ text: "Show only rows with errors" }),
+            onlyErrors,
+            status,
+            new ToolbarSpacer(),
+            exportBtn
+          ]
+        });
+
+        // ---------- Page ----------
+        const page = new Page({
+          title: "ImplementIQ - Data readiness",
+          content: [tiles, toolbar, table]
+        });
+        page.addStyleClass("sapUiContentPadding");
+        new App({ pages: [page] }).placeAt("content");
+
+        // ---------- Load vendors ----------
+        fetch(API + "/Vendors?$orderby=ID")
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            vendors = data.value;
+            totalNum.setValue(String(vendors.length));
+            render();
+          });
+      });
+    });
+  </script>
+</body>
+</html>
