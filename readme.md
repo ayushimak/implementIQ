@@ -1,22 +1,36 @@
-# Getting Started
+# ImplementIQ
 
-Welcome to your new CAP project.
+AI-assisted tooling for SAP implementation teams. It checks legacy master data before an S/4HANA migration and explains what needs fixing.
 
-It contains these folders and files, following our recommended project layout:
+**Status:** work in progress. Module 1 (data readiness) runs locally. Modules 2 and 3 are planned.
 
-File or Folder | Purpose
----------|----------
-`app/` | content for UI frontends goes here
-`db/` | your domain models and data go here
-`srv/` | your service models and code go here
-`readme.md` | this getting started guide
+## What works today
 
-## Next Steps
+- Vendor master data model (SAP CAP) with a sample dataset containing deliberate errors
+- Rules engine that finds missing fields, invalid GSTIN/IFSC/email formats, duplicates and non-standard city names
+- SAPUI5 screen (Horizon dark theme) with highlighted error cells, readiness percentage, issues-by-type chart, filter and CSV export
 
-- Open a new terminal and run `cds watch`
-- (in VS Code simply choose _**Terminal** > Run Task > cds watch_)
-- Start with your domain model, in a CDS file in `db/`
+## Planned
 
-## Learn More
+- AI-suggested fixes for each issue
+- Fit-gap analyzer (requirement to SAP standard process, using RAG over SAP Help documentation)
+- UAT test case generator
+- Deployment to SAP BTP
 
-Learn more at <https://cap.cloud.sap>.
+## Tech stack
+
+SAP CAP (Node.js), SAPUI5 / Fiori, SQLite (local), OData V4
+
+## Run locally
+
+    npm install
+    cds watch
+
+Then open http://localhost:4004/implementiq/index.html and click "Find errors".
+
+## Limitations
+
+- Sample data is fictional
+- GSTIN is checked for format only, not the checksum digit
+- The city check uses a small list of old city names
+- Prototype for learning, not a production tool
