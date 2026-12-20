@@ -26,9 +26,11 @@
       "sap/ui/core/Core", "sap/m/App", "sap/m/Page", "sap/m/Toolbar", "sap/m/ToolbarSpacer",
       "sap/m/Button", "sap/m/Switch", "sap/m/Label", "sap/m/ObjectStatus", "sap/m/Table",
       "sap/m/Column", "sap/m/ColumnListItem", "sap/m/Text", "sap/m/GenericTile",
-      "sap/m/TileContent", "sap/m/NumericContent", "sap/m/HBox"
+      "sap/m/TileContent", "sap/m/NumericContent", "sap/m/HBox", "sap/m/VBox",
+      "sap/m/Panel", "sap/m/ProgressIndicator"
     ], function (Core, App, Page, Toolbar, ToolbarSpacer, Button, Switch, Label, ObjectStatus,
-                 Table, Column, ColumnListItem, Text, GenericTile, TileContent, NumericContent, HBox) {
+                 Table, Column, ColumnListItem, Text, GenericTile, TileContent, NumericContent,
+                 HBox, VBox, Panel, ProgressIndicator) {
       Core.ready(function () {
         const API = "/odata/v4/vendor";
         const FIELDS = ["ID", "name", "gstin", "ifsc", "city", "email"];
@@ -46,12 +48,49 @@
             tileContent: [new TileContent({ content: content })]
           }).addStyleClass("sapUiSmallMarginEnd");
         }
-        const tiles = new HBox({
+
+        // ---------- Issues by type chart ----------
+        const TYPES = [
+          { rule: "INVALID_FORMAT", label: "Invalid format", state: "Error" },
+          { rule: "DUPLICATE", label: "Duplicates", state: "Error" },
+          { rule: "MISSING", label: "Missing fields", state: "Warning" },
+          { rule: "INCONSISTENT", label: "Inconsistent values", state: "Information" }
+        ];
+        const bars = TYPES.map(function (t) {
+          return new ProgressIndicator({
+            percentValue: 0,
+            displayValue: "-",
+            state: t.state,
+            width: "20rem"
+          });
+        });
+        const chartItems = [];
+        TYPES.forEach(function (t, i) {
+          chartItems.push(new Label({ text: t.label }));
+          chartItems.push(bars[i]);
+        });
+        const chartPanel = new Panel({
+          headerText: "Issues by type",
+          width: "24rem",
+          content: [new VBox({ items: chartItems })]
+        });
+
+        function updateChart() {
+          const max = result.issueCount || 1;
+          TYPES.forEach(function (t, i) {
+            const count = result.issues.filter(function (x) { return x.rule === t.rule; }).length;
+            bars[i].setPercentValue(Math.round((count / max) * 100));
+            bars[i].setDisplayValue(String(count));
+          });
+        }
+
+        const topRow = new HBox({
           wrap: "Wrap",
           items: [
             makeTile("Vendors scanned", totalNum),
             makeTile("Issues found", issueNum),
-            makeTile("Migration ready", readyNum)
+            makeTile("Migration ready", readyNum),
+            chartPanel
           ]
         }).addStyleClass("sapUiSmallMarginBottom");
 
@@ -95,7 +134,10 @@
           press: function () {
             findBtn.setEnabled(false);
             fetch(API + "/validate()")
-              .then(function (r) { return r.json(); })
+              .then(function (r) {
+                if (!r.ok) { throw new Error("Server answered " + r.status); }
+                return r.json();
+              })
               .then(function (data) {
                 result = data;
                 issueNum.setValue(String(result.issueCount));
@@ -107,10 +149,11 @@
                 status.setState(result.issueCount ? "Error" : "Success");
                 onlyErrors.setEnabled(true);
                 exportBtn.setEnabled(true);
+                updateChart();
                 render();
               })
-              .catch(function () {
-                status.setText("Could not reach the API");
+              .catch(function (err) {
+                status.setText("Error: " + err.message);
                 status.setState("Error");
               })
               .finally(function () { findBtn.setEnabled(true); });
@@ -150,7 +193,7 @@
         // ---------- Page ----------
         const page = new Page({
           title: "ImplementIQ - Data readiness",
-          content: [tiles, toolbar, table]
+          content: [topRow, toolbar, table]
         });
         page.addStyleClass("sapUiContentPadding");
         new App({ pages: [page] }).placeAt("content");
