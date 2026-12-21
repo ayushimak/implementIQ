@@ -20,5 +20,13 @@ service VendorService {
     issues     : array of Issue;
   }
 
+  type Suggestion {
+    vendorID    : String;
+    field       : String;
+    suggestion  : String;
+    explanation : String;
+  }
+
   function validate() returns ValidationResult;
+  action suggestFix(vendorID : String, field : String) returns Suggestion;
 }

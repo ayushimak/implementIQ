@@ -37,6 +37,7 @@
         const HEADERS = ["Vendor ID", "Name", "GSTIN", "IFSC", "City", "Email", "Suggested fix"];
         let vendors = [];
         let result = null;
+        const aiCache = {};
 
         // ---------- Summary tiles ----------
         const totalNum = new NumericContent({ value: "-", withMargin: false });
@@ -119,7 +120,41 @@
               }
               return text;
             });
-            cells.push(new Text({ text: rowIssues.map(function (i) { return i.suggestion; }).join(" | ") }));
+                       const fixBox = new VBox({
+              items: rowIssues.map(function (i) {
+                const cacheKey = i.vendorID + "|" + i.field;
+                const aiText = new Text({ text: aiCache[cacheKey] || "" });
+                const btn = new Button({
+                  text: "Suggest with AI",
+                  icon: "sap-icon://lightbulb",
+                  type: "Transparent",
+                  press: function () {
+                    btn.setEnabled(false);
+                    aiText.setText("Asking AI...");
+                    fetch(API + "/suggestFix", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ vendorID: i.vendorID, field: i.field })
+                    })
+                      .then(function (r) {
+                        return r.json().then(function (d) { return { ok: r.ok, d: d }; });
+                      })
+                      .then(function (x) {
+                        if (!x.ok) { throw new Error((x.d.error && x.d.error.message) || "Request failed"); }
+                        const msg = (x.d.suggestion ? "AI suggests: " + x.d.suggestion + " - " : "AI: ") + x.d.explanation;
+                        aiCache[cacheKey] = msg;
+                        aiText.setText(msg);
+                      })
+                      .catch(function (err) { aiText.setText("AI error: " + err.message); })
+                      .finally(function () { btn.setEnabled(true); });
+                  }
+                });
+                return new VBox({
+                  items: [new Text({ text: i.suggestion }), btn, aiText]
+                }).addStyleClass("sapUiTinyMarginBottom");
+              })
+            });
+            cells.push(fixBox);
             table.addItem(new ColumnListItem({ cells: cells }));
           });
         }
