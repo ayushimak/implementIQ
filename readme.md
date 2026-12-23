@@ -10,6 +10,15 @@ AI-assisted tooling for SAP implementation teams. It checks legacy master data b
 - Rules engine that finds missing fields, invalid GSTIN/IFSC/email formats, duplicates and non-standard city names
 - SAPUI5 screen (Horizon dark theme) with highlighted error cells, readiness percentage, issues-by-type chart, filter and CSV export
 
+## Benchmark (synthetic data)
+
+500 generated vendors with 120 planted errors across 7 error types.
+Result: 120/120 detected, 0 false alarms, 0 misses. validate() takes about 95 ms locally.
+
+This measures that the rules work as designed. It does not measure accuracy on real company data.
+
+![Errors highlighted](docs/screenshots/02-errors.png)
+
 ## Planned
 
 - AI-suggested fixes for each issue
