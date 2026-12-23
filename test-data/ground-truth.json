@@ -1,0 +1,722 @@
+[
+  {
+    "vendorID": "V-10472",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10328",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10252",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10224",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10287",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10119",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10201",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10478",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10394",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10145",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10414",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10230",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10285",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10404",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10025",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10130",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10228",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10425",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10052",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10098",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10464",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10171",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10306",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10104",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10272",
+    "field": "gstin",
+    "rule": "INVALID_FORMAT",
+    "kind": "gstin_invalid"
+  },
+  {
+    "vendorID": "V-10170",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10111",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10031",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10303",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10411",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10048",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10342",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10274",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10268",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10086",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10202",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10142",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10341",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10189",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10102",
+    "field": "ifsc",
+    "rule": "MISSING",
+    "kind": "ifsc_missing"
+  },
+  {
+    "vendorID": "V-10360",
+    "field": "ifsc",
+    "rule": "INVALID_FORMAT",
+    "kind": "ifsc_invalid"
+  },
+  {
+    "vendorID": "V-10315",
+    "field": "ifsc",
+    "rule": "INVALID_FORMAT",
+    "kind": "ifsc_invalid"
+  },
+  {
+    "vendorID": "V-10081",
+    "field": "ifsc",
+    "rule": "INVALID_FORMAT",
+    "kind": "ifsc_invalid"
+  },
+  {
+    "vendorID": "V-10034",
+    "field": "ifsc",
+    "rule": "INVALID_FORMAT",
+    "kind": "ifsc_invalid"
+  },
+  {
+    "vendorID": "V-10434",
+    "field": "ifsc",
+    "rule": "INVALID_FORMAT",
+    "kind": "ifsc_invalid"
+  },
+  {
+    "vendorID": "V-10356",
+    "field": "ifsc",
+    "rule": "INVALID_FORMAT",
+    "kind": "ifsc_invalid"
+  },
+  {
+    "vendorID": "V-10205",
+    "field": "ifsc",
+    "rule": "INVALID_FORMAT",
+    "kind": "ifsc_invalid"
+  },
+  {
+    "vendorID": "V-10349",
+    "field": "ifsc",
+    "rule": "INVALID_FORMAT",
+    "kind": "ifsc_invalid"
+  },
+  {
+    "vendorID": "V-10499",
+    "field": "ifsc",
+    "rule": "INVALID_FORMAT",
+    "kind": "ifsc_invalid"
+  },
+  {
+    "vendorID": "V-10350",
+    "field": "ifsc",
+    "rule": "INVALID_FORMAT",
+    "kind": "ifsc_invalid"
+  },
+  {
+    "vendorID": "V-10040",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10076",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10071",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10375",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10271",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10444",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10010",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10200",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10096",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10047",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10474",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10243",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10218",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10373",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10489",
+    "field": "email",
+    "rule": "INVALID_FORMAT",
+    "kind": "email_invalid"
+  },
+  {
+    "vendorID": "V-10054",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10125",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10129",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10361",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10223",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10273",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10477",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10469",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10245",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10257",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10266",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10028",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10216",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10143",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10426",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10279",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10105",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10136",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10402",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10227",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10049",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10138",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10045",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10460",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10347",
+    "field": "city",
+    "rule": "INCONSISTENT",
+    "kind": "city_alias"
+  },
+  {
+    "vendorID": "V-10160",
+    "field": "name",
+    "rule": "MISSING",
+    "kind": "name_missing"
+  },
+  {
+    "vendorID": "V-10234",
+    "field": "name",
+    "rule": "MISSING",
+    "kind": "name_missing"
+  },
+  {
+    "vendorID": "V-10386",
+    "field": "name",
+    "rule": "MISSING",
+    "kind": "name_missing"
+  },
+  {
+    "vendorID": "V-10440",
+    "field": "name",
+    "rule": "MISSING",
+    "kind": "name_missing"
+  },
+  {
+    "vendorID": "V-10405",
+    "field": "name",
+    "rule": "MISSING",
+    "kind": "name_missing"
+  },
+  {
+    "vendorID": "V-10237",
+    "field": "name",
+    "rule": "MISSING",
+    "kind": "name_missing"
+  },
+  {
+    "vendorID": "V-10061",
+    "field": "name",
+    "rule": "MISSING",
+    "kind": "name_missing"
+  },
+  {
+    "vendorID": "V-10191",
+    "field": "name",
+    "rule": "MISSING",
+    "kind": "name_missing"
+  },
+  {
+    "vendorID": "V-10210",
+    "field": "name",
+    "rule": "MISSING",
+    "kind": "name_missing"
+  },
+  {
+    "vendorID": "V-10471",
+    "field": "name",
+    "rule": "MISSING",
+    "kind": "name_missing"
+  },
+  {
+    "vendorID": "V-10324",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10209",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10316",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10114",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10309",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10296",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10443",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10291",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10295",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10107",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10149",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10427",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10362",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10124",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10351",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10146",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10455",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10321",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10173",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  },
+  {
+    "vendorID": "V-10446",
+    "field": "gstin",
+    "rule": "DUPLICATE",
+    "kind": "duplicate"
+  }
+]
