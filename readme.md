@@ -1,6 +1,5 @@
 # ImplementIQ
-
-AI-assisted tooling for SAP implementation teams. It checks legacy master data before an S/4HANA migration and explains what needs fixing.
+**Demo video:** [Watch the Module 1 demo (about 1 minute)](docs/demo-module1.mp4)
 
 **Status:** work in progress. Module 1 (data readiness) runs locally. Modules 2 and 3 are planned.
 
